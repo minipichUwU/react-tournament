@@ -1,0 +1,5 @@
+services:
+  front-tournament:
+    build: .
+    ports:
+      - "5130:80"
