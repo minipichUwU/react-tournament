@@ -1,11 +1,17 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { mockApi, type ApiError, type PlayerDto } from '../mocks/api'
 import { Alert } from '../components/Alert/Alert'
+import { BackLink } from '../components/BackLink/BackLink'
 import { Badge } from '../components/Badge/Badge'
 import { Card } from '../components/Card/Card'
+import { Grid } from '../components/Grid/Grid'
+import { NarrowPage } from '../components/NarrowPage/NarrowPage'
+import { Row } from '../components/Row/Row'
+import { Stack } from '../components/Stack/Stack'
 import { StatCard } from '../components/StatCard/StatCard'
 import { StatusMessage } from '../components/StatusMessage/StatusMessage'
+import { Text } from '../components/Text/Text'
 
 export default function PlayerPage() {
   const { id = '' } = useParams()
@@ -19,29 +25,31 @@ export default function PlayerPage() {
   if (!p) return error ? <Alert>{error}</Alert> : <StatusMessage type="loading" message="Chargement…" />
 
   return (
-    <div className="narrow-page">
-      <Link to="/ranking" className="back-link">← Classement</Link>
+    <NarrowPage>
+      <BackLink to="/ranking">← Classement</BackLink>
       <h1>{p.name}</h1>
-      <div className="grid grid--3 section">
+      <Grid columns={3} section>
         <StatCard value={p.elo} label="Elo" />
         <StatCard value={p.played} label="Matchs" />
         <StatCard value={p.wins} label="Victoires" />
-      </div>
+      </Grid>
       <h2>Historique</h2>
-      {p.history.length === 0 ? <p className="muted">Aucun match confirmé.</p> : (
-        <ul className="stack stack--small">
+      {p.history.length === 0 ? <Text as="p" muted>Aucun match confirmé.</Text> : (
+        <Stack as="ul" gap="small">
           {p.history.map((m) => {
             const inA = !!m.entryA?.playerIds.includes(p.userId)
             const won = m.winnerId === (inA ? m.entryA?.id : m.entryB?.id)
             return (
-              <Card as="li" key={m.id} className="row row--between">
-                <span><Badge variant={won ? 'success' : 'danger'}>{won ? 'V' : 'D'}</Badge> {m.entryA?.name} {m.scoreA} – {m.scoreB} {m.entryB?.name}</span>
-                <span className="small muted">{m.tournamentName}</span>
+              <Card as="li" key={m.id}>
+                <Row justify="between">
+                  <span><Badge variant={won ? 'success' : 'danger'}>{won ? 'V' : 'D'}</Badge> {m.entryA?.name} {m.scoreA} – {m.scoreB} {m.entryB?.name}</span>
+                  <Text small muted>{m.tournamentName}</Text>
+                </Row>
               </Card>
             )
           })}
-        </ul>
+        </Stack>
       )}
-    </div>
+    </NarrowPage>
   )
 }

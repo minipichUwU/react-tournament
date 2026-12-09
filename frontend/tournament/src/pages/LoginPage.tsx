@@ -5,8 +5,11 @@ import { mockApi, type ApiError } from '../mocks/api'
 import { Alert } from '../components/Alert/Alert'
 import { Badge } from '../components/Badge/Badge'
 import { Button } from '../components/Button/Button'
-import { Card } from '../components/Card/Card'
 import { Field } from '../components/Field/Field'
+import { LoginLayout } from '../components/LoginLayout/LoginLayout'
+import { Stack } from '../components/Stack/Stack'
+import { Table } from '../components/Table/Table'
+import { Text } from '../components/Text/Text'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -33,28 +36,13 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="login">
-      <Card className="login__card">
-        <h1 className="login__title">Tournoi de baby-foot</h1>
-        <p className="muted">Tableaux et classement Elo</p>
-
-        {error && <Alert>{error}</Alert>}
-
-        <form className="stack" onSubmit={onSubmit}>
-          <Field label="Email">
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
-          </Field>
-          <Field label="Mot de passe">
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-          </Field>
-          <Button variant="primary" type="submit" disabled={loading}>
-            {loading ? 'Connexion…' : 'Se connecter'}
-          </Button>
-        </form>
-
-        <div className="login__demo">
+    <LoginLayout
+      title="Tournoi de baby-foot"
+      subtitle="Tableaux et classement Elo"
+      demo={
+        <>
           <h2>Comptes de démonstration</h2>
-          <table className="table table--compact">
+          <Table compact>
             <thead>
               <tr>
                 <th>Nom</th>
@@ -69,7 +57,7 @@ export default function LoginPage() {
                   <td>
                     {a.displayName}
                     {a.role === 'ADMIN' && <Badge variant="accent">admin</Badge>}
-                    {a.note && <div className="muted small">{a.note}</div>}
+                    {a.note && <Text as="div" muted small>{a.note}</Text>}
                   </td>
                   <td>{a.email}</td>
                   <td>
@@ -91,10 +79,24 @@ export default function LoginPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
-          <p className="muted small">Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.</p>
-        </div>
-      </Card>
-    </div>
+          </Table>
+          <Text as="p" muted small>Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.</Text>
+        </>
+      }
+    >
+      {error && <Alert>{error}</Alert>}
+
+      <Stack as="form" onSubmit={onSubmit}>
+        <Field label="Email">
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+        </Field>
+        <Field label="Mot de passe">
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </Field>
+        <Button variant="primary" type="submit" disabled={loading}>
+          {loading ? 'Connexion…' : 'Se connecter'}
+        </Button>
+      </Stack>
+    </LoginLayout>
   )
 }

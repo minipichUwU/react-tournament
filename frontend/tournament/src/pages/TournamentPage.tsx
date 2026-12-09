@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { mockApi, type ApiError, type TournamentDto, type UserSummary } from '../mocks/api'
 import { Alert } from '../components/Alert/Alert'
+import { BackLink } from '../components/BackLink/BackLink'
 import { Badge } from '../components/Badge/Badge'
 import { Bracket } from '../components/Bracket/Bracket'
 import { Button } from '../components/Button/Button'
 import { Card } from '../components/Card/Card'
+import { Grid } from '../components/Grid/Grid'
+import { PageHeader } from '../components/PageHeader/PageHeader'
+import { Row } from '../components/Row/Row'
+import { Stack } from '../components/Stack/Stack'
 import { StatusMessage } from '../components/StatusMessage/StatusMessage'
+import { Table } from '../components/Table/Table'
+import { Text } from '../components/Text/Text'
 import { FORMATS, MODES, STATUS } from './TournamentsPage'
 
 export default function TournamentPage() {
@@ -36,36 +43,36 @@ export default function TournamentPage() {
 
   return (
     <div>
-      <Link to="/" className="back-link">← Tournois</Link>
-      <div className="page-header">
-        <div>
-          <h1>{t.name} <Badge variant={STATUS[t.status][1]}>{STATUS[t.status][0]}</Badge></h1>
-          <p>{FORMATS[t.format]} · {MODES[t.mode]} · organisé par {t.organizerName}</p>
-        </div>
-        {t.champion && <div className="champion">🏆 {t.champion.name}</div>}
-      </div>
+      <BackLink to="/">← Tournois</BackLink>
+      <PageHeader
+        title={<>{t.name} <Badge variant={STATUS[t.status][1]}>{STATUS[t.status][0]}</Badge></>}
+        subtitle={`${FORMATS[t.format]} · ${MODES[t.mode]} · organisé par ${t.organizerName}`}
+        actions={t.champion && <Badge variant="accent">🏆 {t.champion.name}</Badge>}
+      />
       {error && <Alert>{error}</Alert>}
 
       {t.status === 'REGISTRATION' && (
-        <Card className="stack section">
-          <h2>Inscriptions ({t.entries.length})</h2>
-          <ul className="row row--wrap entry-list">
-            {t.entries.map((e) => <li key={e.id} className="badge">{e.name} · {e.elo}</li>)}
-          </ul>
-          {t.registered ? (
-            <Button variant="ghost" onClick={() => run(() => mockApi.unregister(t.id))}>Me désinscrire</Button>
-          ) : (
-            <div className="row">
-              {t.mode === 'DOUBLES' && (
-                <select value={partner} onChange={(e) => setPartner(e.target.value)} aria-label="Coéquipier">
-                  <option value="">— coéquipier —</option>
-                  {players.filter((p) => !registered.has(p.id)).map((p) => <option key={p.id} value={p.id}>{p.displayName}</option>)}
-                </select>
-              )}
-              <Button variant="primary" onClick={() => run(() => mockApi.register(t.id, partner || undefined))}>M'inscrire</Button>
-            </div>
-          )}
-          {t.organizer && <Button onClick={() => run(() => mockApi.start(t.id))}>Clore les inscriptions et générer le tableau</Button>}
+        <Card>
+          <Stack>
+            <h2>Inscriptions ({t.entries.length})</h2>
+            <Row as="ul" wrap variant="entry-list">
+              {t.entries.map((e) => <li key={e.id}><Badge>{e.name} · {e.elo}</Badge></li>)}
+            </Row>
+            {t.registered ? (
+              <Button variant="ghost" onClick={() => run(() => mockApi.unregister(t.id))}>Me désinscrire</Button>
+            ) : (
+              <Row>
+                {t.mode === 'DOUBLES' && (
+                  <select value={partner} onChange={(e) => setPartner(e.target.value)} aria-label="Coéquipier">
+                    <option value="">— coéquipier —</option>
+                    {players.filter((p) => !registered.has(p.id)).map((p) => <option key={p.id} value={p.id}>{p.displayName}</option>)}
+                  </select>
+                )}
+                <Button variant="primary" onClick={() => run(() => mockApi.register(t.id, partner || undefined))}>M'inscrire</Button>
+              </Row>
+            )}
+            {t.organizer && <Button onClick={() => run(() => mockApi.start(t.id))}>Clore les inscriptions et générer le tableau</Button>}
+          </Stack>
         </Card>
       )}
 
@@ -74,28 +81,28 @@ export default function TournamentPage() {
       )}
 
       {t.format === 'ROUND_ROBIN' && t.matches.length > 0 && (
-        <div className="grid grid--2">
+        <Grid columns={2}>
           <Card>
             <h2>Classement de la poule</h2>
-            <table className="table table--compact">
-              <thead><tr><th>#</th><th>Joueur</th><th className="num">J</th><th className="num">V</th><th className="num">D</th><th className="num">Diff.</th></tr></thead>
+            <Table compact>
+              <thead><tr><th>#</th><th>Joueur</th><th><Text num>J</Text></th><th><Text num>V</Text></th><th><Text num>D</Text></th><th><Text num>Diff.</Text></th></tr></thead>
               <tbody>
-                {t.standings.map((s, i) => <tr key={s.entryId}><td>{i + 1}</td><td>{s.name}</td><td className="num">{s.played}</td><td className="num">{s.wins}</td><td className="num">{s.losses}</td><td className="num">{s.pointsFor - s.pointsAgainst}</td></tr>)}
+                {t.standings.map((s, i) => <tr key={s.entryId}><td>{i + 1}</td><td>{s.name}</td><td><Text num>{s.played}</Text></td><td><Text num>{s.wins}</Text></td><td><Text num>{s.losses}</Text></td><td><Text num>{s.pointsFor - s.pointsAgainst}</Text></td></tr>)}
               </tbody>
-            </table>
+            </Table>
           </Card>
           <Card>
             <h2>Matchs</h2>
-            <ul className="stack stack--small">
+            <Stack as="ul" gap="small">
               {t.matches.map((m) => (
-                <li key={m.id} className="row row--between">
+                <Row as="li" key={m.id} justify="between">
                   <span>{m.entryA?.name} – {m.entryB?.name}</span>
-                  <span className="num">{m.status === 'CONFIRMED' ? `${m.scoreA} – ${m.scoreB}` : m.status === 'REPORTED' ? 'à confirmer' : 'à jouer'}</span>
-                </li>
+                  <Text num>{m.status === 'CONFIRMED' ? `${m.scoreA} – ${m.scoreB}` : m.status === 'REPORTED' ? 'à confirmer' : 'à jouer'}</Text>
+                </Row>
               ))}
-            </ul>
+            </Stack>
           </Card>
-        </div>
+        </Grid>
       )}
     </div>
   )

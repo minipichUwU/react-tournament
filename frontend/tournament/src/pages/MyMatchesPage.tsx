@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type MatchDto } from '../mocks/api'
 import { Alert } from '../components/Alert/Alert'
 import { MatchCard } from '../components/MatchCard/MatchCard'
+import { Stack } from '../components/Stack/Stack'
 import { StatusMessage } from '../components/StatusMessage/StatusMessage'
+import { Text } from '../components/Text/Text'
 
 export default function MyMatchesPage() {
   const [list, setList] = useState<MatchDto[] | null>(null)
@@ -36,10 +38,10 @@ export default function MyMatchesPage() {
   return (
     <div>
       <h1>Mes matchs</h1>
-      <p className="muted">Saisissez le score (10 points gagnants) ; un joueur adverse le confirme ou le conteste.</p>
+      <Text as="p" muted>Saisissez le score (10 points gagnants) ; un joueur adverse le confirme ou le conteste.</Text>
       {error && <Alert>{error}</Alert>}
       {!list ? <StatusMessage type="loading" message="Chargement…" /> : list.length === 0 ? <StatusMessage type="empty" message="Aucun match." /> : (
-        <div className="stack">
+        <Stack>
           {list.map((m) => (
             <MatchCard
               key={m.id}
@@ -52,7 +54,7 @@ export default function MyMatchesPage() {
               onDispute={() => run(() => mockApi.dispute(m.id))}
             />
           ))}
-        </div>
+        </Stack>
       )}
     </div>
   )
