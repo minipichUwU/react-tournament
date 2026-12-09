@@ -1,0 +1,152 @@
+{
+  "components": {
+    "ui-badge": {
+      "id": "ui-badge",
+      "path": "./src/components/Badge/Badge.stories.tsx",
+      "name": "Badge",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Badge",
+        "exportName": "Badge",
+        "filePath": "src/components/Badge/Badge.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"accent\" | \"info\" | \"success\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/Badge/Badge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"accent\" | \"info\" | \"success\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "accent",
+              "info",
+              "success",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"accent\" | \"info\" | \"success\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

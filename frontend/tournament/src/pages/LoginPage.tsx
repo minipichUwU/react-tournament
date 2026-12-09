@@ -2,6 +2,11 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../App'
 import { mockApi, type ApiError } from '../mocks/api'
+import { Alert } from '../components/Alert/Alert'
+import { Badge } from '../components/Badge/Badge'
+import { Button } from '../components/Button/Button'
+import { Card } from '../components/Card/Card'
+import { Field } from '../components/Field/Field'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -29,24 +34,22 @@ export default function LoginPage() {
 
   return (
     <div className="login">
-      <div className="login__card card">
+      <Card className="login__card">
         <h1 className="login__title">Tournoi de baby-foot</h1>
         <p className="muted">Tableaux et classement Elo</p>
 
-        {error && <div className="alert alert--error">{error}</div>}
+        {error && <Alert>{error}</Alert>}
 
         <form className="stack" onSubmit={onSubmit}>
-          <label className="field">
-            <span>Email</span>
+          <Field label="Email">
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
-          </label>
-          <label className="field">
-            <span>Mot de passe</span>
+          </Field>
+          <Field label="Mot de passe">
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-          </label>
-          <button className="btn btn--primary" type="submit" disabled={loading}>
+          </Field>
+          <Button variant="primary" type="submit" disabled={loading}>
             {loading ? 'Connexion…' : 'Se connecter'}
-          </button>
+          </Button>
         </form>
 
         <div className="login__demo">
@@ -65,7 +68,7 @@ export default function LoginPage() {
                 <tr key={a.email}>
                   <td>
                     {a.displayName}
-                    {a.role === 'ADMIN' && <span className="badge badge--accent">admin</span>}
+                    {a.role === 'ADMIN' && <Badge variant="accent">admin</Badge>}
                     {a.note && <div className="muted small">{a.note}</div>}
                   </td>
                   <td>{a.email}</td>
@@ -73,16 +76,17 @@ export default function LoginPage() {
                     <code>{a.password}</code>
                   </td>
                   <td>
-                    <button
+                    <Button
                       type="button"
-                      className="btn btn--ghost btn--small"
+                      variant="ghost"
+                      size="small"
                       onClick={() => {
                         setEmail(a.email)
                         setPassword(a.password)
                       }}
                     >
                       Utiliser
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               ))}
@@ -90,7 +94,7 @@ export default function LoginPage() {
           </table>
           <p className="muted small">Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.</p>
         </div>
-      </div>
+      </Card>
     </div>
   )
 }

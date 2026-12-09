@@ -1,0 +1,46 @@
+{
+  "components": {
+    "ui-alert": {
+      "id": "ui-alert",
+      "name": "Alert",
+      "path": "./src/components/Alert/Alert.stories.tsx",
+      "import": "import { Alert } from './Alert';",
+      "stories": {
+        "ui-alert--error": {
+          "id": "ui-alert--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <Alert variant=\"error\">\n    Identifiants invalides ou serveur indisponible.\n  </Alert>\n);",
+          "template": [
+            "const Error = () => (\n  <Alert",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Identifiants invalides ou serveur indisponible.",
+              "space": "\n    "
+            },
+            "\n  </Alert>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

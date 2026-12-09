@@ -1,0 +1,166 @@
+{
+  "components": {
+    "ui-badge": {
+      "id": "ui-badge",
+      "name": "Badge",
+      "path": "./src/components/Badge/Badge.stories.tsx",
+      "import": "import { Badge } from './Badge';",
+      "stories": {
+        "ui-badge--default": {
+          "id": "ui-badge--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Badge>Terminé</Badge>;",
+          "template": [
+            "const Default = () => <Badge",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Terminé"
+            },
+            "</Badge>;"
+          ]
+        },
+        "ui-badge--accent": {
+          "id": "ui-badge--accent",
+          "name": "Accent",
+          "snippet": "const Accent = () => <Badge variant=\"accent\">admin</Badge>;",
+          "template": [
+            "const Accent = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"accent\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "admin"
+            },
+            "</Badge>;"
+          ]
+        },
+        "ui-badge--info": {
+          "id": "ui-badge--info",
+          "name": "Info",
+          "snippet": "const Info = () => <Badge variant=\"info\">Inscriptions</Badge>;",
+          "template": [
+            "const Info = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Inscriptions"
+            },
+            "</Badge>;"
+          ]
+        },
+        "ui-badge--success": {
+          "id": "ui-badge--success",
+          "name": "Success",
+          "snippet": "const Success = () => <Badge variant=\"success\">En cours</Badge>;",
+          "template": [
+            "const Success = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "En cours"
+            },
+            "</Badge>;"
+          ]
+        },
+        "ui-badge--danger": {
+          "id": "ui-badge--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Badge variant=\"danger\">D</Badge>;",
+          "template": [
+            "const Danger = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "D"
+            },
+            "</Badge>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

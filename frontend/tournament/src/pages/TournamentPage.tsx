@@ -1,21 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { mockApi, type ApiError, type MatchDto, type TournamentDto, type UserSummary } from '../mocks/api'
+import { mockApi, type ApiError, type TournamentDto, type UserSummary } from '../mocks/api'
+import { Alert } from '../components/Alert/Alert'
+import { Badge } from '../components/Badge/Badge'
+import { Bracket } from '../components/Bracket/Bracket'
+import { Button } from '../components/Button/Button'
+import { Card } from '../components/Card/Card'
+import { StatusMessage } from '../components/StatusMessage/StatusMessage'
 import { FORMATS, MODES, STATUS } from './TournamentsPage'
-
-const roundName = (round: number, rounds: number) => (round === rounds ? 'Finale' : round === rounds - 1 ? 'Demi-finales' : round === rounds - 2 ? 'Quarts de finale' : `Tour ${round}`)
-
-function Side({ match, side }: { match: MatchDto; side: 'A' | 'B' }) {
-  const e = side === 'A' ? match.entryA : match.entryB
-  const score = side === 'A' ? match.scoreA : match.scoreB
-  const won = !!e && match.winnerId === e.id
-  return (
-    <div className={`bracket__side${won ? ' bracket__side--won' : ''}`}>
-      <span>{e ? <>{e.seed && <span className="seed">{e.seed}</span>}{e.name}</> : <span className="muted">{match.status === 'BYE' ? 'exempt' : '—'}</span>}</span>
-      <span className="num">{score ?? ''}</span>
-    </div>
-  )
-}
 
 export default function TournamentPage() {
   const { id = '' } = useParams()
@@ -39,30 +31,29 @@ export default function TournamentPage() {
     }
   }
 
-  if (!t) return error ? <div className="alert alert--error">{error}</div> : <div className="loading">Chargement…</div>
+  if (!t) return error ? <Alert>{error}</Alert> : <StatusMessage type="loading" message="Chargement…" />
   const registered = new Set(t.entries.flatMap((e) => e.playerIds))
-  const rounds = Array.from({ length: t.rounds }, (_, i) => i + 1)
 
   return (
     <div>
       <Link to="/" className="back-link">← Tournois</Link>
       <div className="page-header">
         <div>
-          <h1>{t.name} <span className={`badge ${STATUS[t.status][1]}`}>{STATUS[t.status][0]}</span></h1>
+          <h1>{t.name} <Badge variant={STATUS[t.status][1]}>{STATUS[t.status][0]}</Badge></h1>
           <p>{FORMATS[t.format]} · {MODES[t.mode]} · organisé par {t.organizerName}</p>
         </div>
         {t.champion && <div className="champion">🏆 {t.champion.name}</div>}
       </div>
-      {error && <div className="alert alert--error">{error}</div>}
+      {error && <Alert>{error}</Alert>}
 
       {t.status === 'REGISTRATION' && (
-        <div className="card stack section">
+        <Card className="stack section">
           <h2>Inscriptions ({t.entries.length})</h2>
           <ul className="row row--wrap entry-list">
             {t.entries.map((e) => <li key={e.id} className="badge">{e.name} · {e.elo}</li>)}
           </ul>
           {t.registered ? (
-            <button className="btn btn--ghost" onClick={() => run(() => mockApi.unregister(t.id))}>Me désinscrire</button>
+            <Button variant="ghost" onClick={() => run(() => mockApi.unregister(t.id))}>Me désinscrire</Button>
           ) : (
             <div className="row">
               {t.mode === 'DOUBLES' && (
@@ -71,32 +62,20 @@ export default function TournamentPage() {
                   {players.filter((p) => !registered.has(p.id)).map((p) => <option key={p.id} value={p.id}>{p.displayName}</option>)}
                 </select>
               )}
-              <button className="btn btn--primary" onClick={() => run(() => mockApi.register(t.id, partner || undefined))}>M'inscrire</button>
+              <Button variant="primary" onClick={() => run(() => mockApi.register(t.id, partner || undefined))}>M'inscrire</Button>
             </div>
           )}
-          {t.organizer && <button className="btn" onClick={() => run(() => mockApi.start(t.id))}>Clore les inscriptions et générer le tableau</button>}
-        </div>
+          {t.organizer && <Button onClick={() => run(() => mockApi.start(t.id))}>Clore les inscriptions et générer le tableau</Button>}
+        </Card>
       )}
 
       {t.format === 'SINGLE_ELIMINATION' && t.rounds > 0 && (
-        <div className="bracket" aria-label="Tableau">
-          {rounds.map((r) => (
-            <div key={r} className="bracket__round">
-              <h3>{roundName(r, t.rounds)}</h3>
-              {t.matches.filter((m) => m.round === r).map((m) => (
-                <div key={m.id} className={`bracket__match bracket__match--${m.status.toLowerCase()}`}>
-                  <Side match={m} side="A" />
-                  <Side match={m} side="B" />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        <Bracket rounds={t.rounds} matches={t.matches} />
       )}
 
       {t.format === 'ROUND_ROBIN' && t.matches.length > 0 && (
         <div className="grid grid--2">
-          <div className="card">
+          <Card>
             <h2>Classement de la poule</h2>
             <table className="table table--compact">
               <thead><tr><th>#</th><th>Joueur</th><th className="num">J</th><th className="num">V</th><th className="num">D</th><th className="num">Diff.</th></tr></thead>
@@ -104,8 +83,8 @@ export default function TournamentPage() {
                 {t.standings.map((s, i) => <tr key={s.entryId}><td>{i + 1}</td><td>{s.name}</td><td className="num">{s.played}</td><td className="num">{s.wins}</td><td className="num">{s.losses}</td><td className="num">{s.pointsFor - s.pointsAgainst}</td></tr>)}
               </tbody>
             </table>
-          </div>
-          <div className="card">
+          </Card>
+          <Card>
             <h2>Matchs</h2>
             <ul className="stack stack--small">
               {t.matches.map((m) => (
@@ -115,7 +94,7 @@ export default function TournamentPage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Card>
         </div>
       )}
     </div>

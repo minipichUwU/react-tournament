@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { mockApi, type ApiError, type RankingRow } from '../mocks/api'
+import { Alert } from '../components/Alert/Alert'
+import { StatusMessage } from '../components/StatusMessage/StatusMessage'
 
 export default function RankingPage() {
   const [rows, setRows] = useState<RankingRow[] | null>(null)
@@ -14,8 +16,8 @@ export default function RankingPage() {
     <div className="narrow-page">
       <h1>Classement Elo</h1>
       <p className="muted">Départ à 1000, K = 32 ; en double, l'Elo de l'équipe est la moyenne des deux joueurs.</p>
-      {error && <div className="alert alert--error">{error}</div>}
-      {!rows ? <div className="loading">Chargement…</div> : rows.length === 0 ? <div className="empty">Aucun match confirmé.</div> : (
+      {error && <Alert>{error}</Alert>}
+      {!rows ? <StatusMessage type="loading" message="Chargement…" /> : rows.length === 0 ? <StatusMessage type="empty" message="Aucun match confirmé." /> : (
         <table className="table">
           <thead><tr><th>#</th><th>Joueur</th><th className="num">Elo</th><th className="num">Matchs</th><th className="num">Victoires</th></tr></thead>
           <tbody>

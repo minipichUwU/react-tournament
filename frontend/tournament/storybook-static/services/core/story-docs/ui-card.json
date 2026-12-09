@@ -1,0 +1,38 @@
+{
+  "components": {
+    "ui-card": {
+      "id": "ui-card",
+      "name": "Card",
+      "path": "./src/components/Card/Card.stories.tsx",
+      "import": "import { Card } from './Card';",
+      "stories": {
+        "ui-card--default": {
+          "id": "ui-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Card>Contenu de la carte</Card>;",
+          "template": [
+            "const Default = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Contenu de la carte"
+            },
+            "</Card>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

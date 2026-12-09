@@ -1,0 +1,248 @@
+{
+  "components": {
+    "domain-matchcard": {
+      "id": "domain-matchcard",
+      "path": "./src/components/MatchCard/MatchCard.stories.tsx",
+      "name": "MatchCard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MatchCard",
+        "exportName": "MatchCard",
+        "filePath": "src/components/MatchCard/MatchCard.tsx",
+        "props": {
+          "match": {
+            "name": "match",
+            "required": true,
+            "type": {
+              "name": "MatchDto"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MatchCardProps",
+              "fileName": "src/components/MatchCard/MatchCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MatchCardProps",
+                "fileName": "src/components/MatchCard/MatchCard.tsx"
+              }
+            ]
+          },
+          "scoreA": {
+            "name": "scoreA",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MatchCardProps",
+              "fileName": "src/components/MatchCard/MatchCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MatchCardProps",
+                "fileName": "src/components/MatchCard/MatchCard.tsx"
+              }
+            ]
+          },
+          "scoreB": {
+            "name": "scoreB",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MatchCardProps",
+              "fileName": "src/components/MatchCard/MatchCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MatchCardProps",
+                "fileName": "src/components/MatchCard/MatchCard.tsx"
+              }
+            ]
+          },
+          "onScoreChange": {
+            "name": "onScoreChange",
+            "required": true,
+            "type": {
+              "name": "(side: 0 | 1, value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MatchCardProps",
+              "fileName": "src/components/MatchCard/MatchCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MatchCardProps",
+                "fileName": "src/components/MatchCard/MatchCard.tsx"
+              }
+            ]
+          },
+          "onReport": {
+            "name": "onReport",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MatchCardProps",
+              "fileName": "src/components/MatchCard/MatchCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MatchCardProps",
+                "fileName": "src/components/MatchCard/MatchCard.tsx"
+              }
+            ]
+          },
+          "onConfirm": {
+            "name": "onConfirm",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MatchCardProps",
+              "fileName": "src/components/MatchCard/MatchCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MatchCardProps",
+                "fileName": "src/components/MatchCard/MatchCard.tsx"
+              }
+            ]
+          },
+          "onDispute": {
+            "name": "onDispute",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MatchCardProps",
+              "fileName": "src/components/MatchCard/MatchCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MatchCardProps",
+                "fileName": "src/components/MatchCard/MatchCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "match": {
+          "name": "match",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "MatchDto"
+          },
+          "table": {
+            "type": {
+              "summary": "MatchDto"
+            }
+          }
+        },
+        "scoreA": {
+          "name": "scoreA",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "scoreB": {
+          "name": "scoreB",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onScoreChange": {
+          "name": "onScoreChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(side: 0 | 1, value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(side: 0 | 1, value: string) => void"
+            }
+          }
+        },
+        "onReport": {
+          "name": "onReport",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onConfirm": {
+          "name": "onConfirm",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onDispute": {
+          "name": "onDispute",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

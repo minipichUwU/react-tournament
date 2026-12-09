@@ -1,0 +1,77 @@
+{
+  "components": {
+    "ui-statusmessage": {
+      "id": "ui-statusmessage",
+      "name": "StatusMessage",
+      "path": "./src/components/StatusMessage/StatusMessage.stories.tsx",
+      "import": "import { StatusMessage } from './StatusMessage';",
+      "stories": {
+        "ui-statusmessage--loading": {
+          "id": "ui-statusmessage--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <StatusMessage type=\"loading\" message=\"Chargement…\" />;",
+          "template": [
+            "const Loading = () => <StatusMessage",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Chargement…\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "message"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "ui-statusmessage--empty": {
+          "id": "ui-statusmessage--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <StatusMessage type=\"empty\" message=\"Aucun tournoi.\" />;",
+          "template": [
+            "const Empty = () => <StatusMessage",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"empty\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Aucun tournoi.\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "message"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

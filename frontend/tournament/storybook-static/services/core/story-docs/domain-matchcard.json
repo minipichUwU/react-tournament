@@ -1,0 +1,214 @@
+{
+  "components": {
+    "domain-matchcard": {
+      "id": "domain-matchcard",
+      "name": "MatchCard",
+      "path": "./src/components/MatchCard/MatchCard.stories.tsx",
+      "import": "import { MatchCard } from './MatchCard';",
+      "stories": {
+        "domain-matchcard--to-report": {
+          "id": "domain-matchcard--to-report",
+          "name": "To Report",
+          "snippet": "const ToReport = () => (\n  <MatchCard\n    scoreA=\"10\"\n    scoreB=\"7\"\n    onScoreChange={() => undefined}\n    onReport={() => undefined}\n    onConfirm={() => undefined}\n    onDispute={() => undefined}\n    match={{\n      id: 'm1',\n      tournamentName: 'Open de printemps',\n      round: 1,\n      position: 1,\n      status: 'SCHEDULED',\n      entryA: { id: 'e1', name: 'Alice', playerIds: ['u1'], elo: 1020, seed: 1 },\n      entryB: { id: 'e2', name: 'Bob', playerIds: ['u2'], elo: 990, seed: 2 },\n      scoreA: null,\n      scoreB: null,\n      winnerId: null,\n      reportedBy: null,\n      reportedByName: null,\n      canReport: true,\n      canConfirm: false,\n    }}\n  />\n);",
+          "template": [
+            "const ToReport = () => (\n  <MatchCard",
+            {
+              "kind": "attr",
+              "arg": "scoreA",
+              "text": "\n    scoreA=\"10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scoreB",
+              "text": "\n    scoreB=\"7\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onScoreChange",
+              "text": "\n    onScoreChange={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReport",
+              "text": "\n    onReport={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n    onConfirm={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDispute",
+              "text": "\n    onDispute={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "match",
+              "text": "\n    match={{\n      id: 'm1',\n      tournamentName: 'Open de printemps',\n      round: 1,\n      position: 1,\n      status: 'SCHEDULED',\n      entryA: { id: 'e1', name: 'Alice', playerIds: ['u1'], elo: 1020, seed: 1 },\n      entryB: { id: 'e2', name: 'Bob', playerIds: ['u2'], elo: 990, seed: 2 },\n      scoreA: null,\n      scoreB: null,\n      winnerId: null,\n      reportedBy: null,\n      reportedByName: null,\n      canReport: true,\n      canConfirm: false,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scoreA",
+                "scoreB",
+                "onScoreChange",
+                "onReport",
+                "onConfirm",
+                "onDispute",
+                "match"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "domain-matchcard--to-confirm": {
+          "id": "domain-matchcard--to-confirm",
+          "name": "To Confirm",
+          "snippet": "const ToConfirm = () => (\n  <MatchCard\n    scoreA=\"\"\n    scoreB=\"\"\n    onScoreChange={() => undefined}\n    onReport={() => undefined}\n    onConfirm={() => undefined}\n    onDispute={() => undefined}\n    match={{\n      id: 'm1',\n      tournamentName: 'Open de printemps',\n      round: 1,\n      position: 1,\n      status: 'REPORTED',\n      entryA: { id: 'e1', name: 'Alice', playerIds: ['u1'], elo: 1020, seed: 1 },\n      entryB: { id: 'e2', name: 'Bob', playerIds: ['u2'], elo: 990, seed: 2 },\n      scoreA: 10,\n      scoreB: 6,\n      winnerId: null,\n      reportedBy: null,\n      reportedByName: 'Alice',\n      canReport: false,\n      canConfirm: true,\n    }}\n  />\n);",
+          "template": [
+            "const ToConfirm = () => (\n  <MatchCard",
+            {
+              "kind": "attr",
+              "arg": "scoreA",
+              "text": "\n    scoreA=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scoreB",
+              "text": "\n    scoreB=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onScoreChange",
+              "text": "\n    onScoreChange={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReport",
+              "text": "\n    onReport={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n    onConfirm={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDispute",
+              "text": "\n    onDispute={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "match",
+              "text": "\n    match={{\n      id: 'm1',\n      tournamentName: 'Open de printemps',\n      round: 1,\n      position: 1,\n      status: 'REPORTED',\n      entryA: { id: 'e1', name: 'Alice', playerIds: ['u1'], elo: 1020, seed: 1 },\n      entryB: { id: 'e2', name: 'Bob', playerIds: ['u2'], elo: 990, seed: 2 },\n      scoreA: 10,\n      scoreB: 6,\n      winnerId: null,\n      reportedBy: null,\n      reportedByName: 'Alice',\n      canReport: false,\n      canConfirm: true,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scoreA",
+                "scoreB",
+                "onScoreChange",
+                "onReport",
+                "onConfirm",
+                "onDispute",
+                "match"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "domain-matchcard--confirmed": {
+          "id": "domain-matchcard--confirmed",
+          "name": "Confirmed",
+          "snippet": "const Confirmed = () => (\n  <MatchCard\n    scoreA=\"\"\n    scoreB=\"\"\n    onScoreChange={() => undefined}\n    onReport={() => undefined}\n    onConfirm={() => undefined}\n    onDispute={() => undefined}\n    match={{\n      id: 'm1',\n      tournamentName: 'Open de printemps',\n      round: 1,\n      position: 1,\n      status: 'CONFIRMED',\n      entryA: { id: 'e1', name: 'Alice', playerIds: ['u1'], elo: 1020, seed: 1 },\n      entryB: { id: 'e2', name: 'Bob', playerIds: ['u2'], elo: 990, seed: 2 },\n      scoreA: 10,\n      scoreB: 4,\n      winnerId: 'e1',\n      reportedBy: null,\n      reportedByName: null,\n      canReport: false,\n      canConfirm: false,\n    }}\n  />\n);",
+          "template": [
+            "const Confirmed = () => (\n  <MatchCard",
+            {
+              "kind": "attr",
+              "arg": "scoreA",
+              "text": "\n    scoreA=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scoreB",
+              "text": "\n    scoreB=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onScoreChange",
+              "text": "\n    onScoreChange={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReport",
+              "text": "\n    onReport={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n    onConfirm={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDispute",
+              "text": "\n    onDispute={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "match",
+              "text": "\n    match={{\n      id: 'm1',\n      tournamentName: 'Open de printemps',\n      round: 1,\n      position: 1,\n      status: 'CONFIRMED',\n      entryA: { id: 'e1', name: 'Alice', playerIds: ['u1'], elo: 1020, seed: 1 },\n      entryB: { id: 'e2', name: 'Bob', playerIds: ['u2'], elo: 990, seed: 2 },\n      scoreA: 10,\n      scoreB: 4,\n      winnerId: 'e1',\n      reportedBy: null,\n      reportedByName: null,\n      canReport: false,\n      canConfirm: false,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scoreA",
+                "scoreB",
+                "onScoreChange",
+                "onReport",
+                "onConfirm",
+                "onDispute",
+                "match"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

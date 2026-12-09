@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 import { mockApi, type ApiError, type MatchDto } from '../mocks/api'
+import { Alert } from '../components/Alert/Alert'
+import { MatchCard } from '../components/MatchCard/MatchCard'
+import { StatusMessage } from '../components/StatusMessage/StatusMessage'
 
 export default function MyMatchesPage() {
   const [list, setList] = useState<MatchDto[] | null>(null)
@@ -34,38 +37,20 @@ export default function MyMatchesPage() {
     <div>
       <h1>Mes matchs</h1>
       <p className="muted">Saisissez le score (10 points gagnants) ; un joueur adverse le confirme ou le conteste.</p>
-      {error && <div className="alert alert--error">{error}</div>}
-      {!list ? <div className="loading">Chargement…</div> : list.length === 0 ? <div className="empty">Aucun match.</div> : (
+      {error && <Alert>{error}</Alert>}
+      {!list ? <StatusMessage type="loading" message="Chargement…" /> : list.length === 0 ? <StatusMessage type="empty" message="Aucun match." /> : (
         <div className="stack">
           {list.map((m) => (
-            <div key={m.id} className={`card match-card${m.canReport || m.canConfirm ? ' match-card--todo' : ''}`}>
-              <div className="small muted">{m.tournamentName}</div>
-              <div className="match-card__line">
-                <span className={m.winnerId && m.winnerId === m.entryA?.id ? 'strong' : ''}>{m.entryA?.name}</span>
-                {m.canReport ? (
-                  <span className="row">
-                    <input className="score-input" type="number" min={0} max={10} value={value(m.id, 0)} onChange={(e) => set(m.id, 0, e.target.value)} aria-label={`Score de ${m.entryA?.name}`} />
-                    –
-                    <input className="score-input" type="number" min={0} max={10} value={value(m.id, 1)} onChange={(e) => set(m.id, 1, e.target.value)} aria-label={`Score de ${m.entryB?.name}`} />
-                  </span>
-                ) : (
-                  <span className="num strong">{m.scoreA ?? '–'} – {m.scoreB ?? '–'}</span>
-                )}
-                <span className={m.winnerId && m.winnerId === m.entryB?.id ? 'strong' : ''}>{m.entryB?.name}</span>
-              </div>
-              <div className="row row--between">
-                <span className="small">
-                  {m.status === 'SCHEDULED' && 'À jouer'}
-                  {m.status === 'REPORTED' && `Score saisi par ${m.reportedByName}${m.canConfirm ? ' — à vous de confirmer' : ' — en attente de confirmation adverse'}`}
-                  {m.status === 'CONFIRMED' && 'Confirmé'}
-                </span>
-                <span className="row">
-                  {m.canReport && <button className="btn btn--primary btn--small" onClick={() => run(() => mockApi.reportScore(m.id, Number(value(m.id, 0)), Number(value(m.id, 1))))}>Enregistrer</button>}
-                  {m.canConfirm && <button className="btn btn--primary btn--small" onClick={() => run(() => mockApi.confirm(m.id))}>Confirmer</button>}
-                  {m.canConfirm && <button className="btn btn--danger btn--small" onClick={() => run(() => mockApi.dispute(m.id))}>Contester</button>}
-                </span>
-              </div>
-            </div>
+            <MatchCard
+              key={m.id}
+              match={m}
+              scoreA={value(m.id, 0)}
+              scoreB={value(m.id, 1)}
+              onScoreChange={(side, v) => set(m.id, side, v)}
+              onReport={() => run(() => mockApi.reportScore(m.id, Number(value(m.id, 0)), Number(value(m.id, 1))))}
+              onConfirm={() => run(() => mockApi.confirm(m.id))}
+              onDispute={() => run(() => mockApi.dispute(m.id))}
+            />
           ))}
         </div>
       )}

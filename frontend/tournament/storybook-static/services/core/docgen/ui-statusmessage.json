@@ -1,0 +1,97 @@
+{
+  "components": {
+    "ui-statusmessage": {
+      "id": "ui-statusmessage",
+      "path": "./src/components/StatusMessage/StatusMessage.stories.tsx",
+      "name": "StatusMessage",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatusMessage",
+        "exportName": "StatusMessage",
+        "filePath": "src/components/StatusMessage/StatusMessage.tsx",
+        "props": {
+          "type": {
+            "name": "type",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"loading\" | \"empty\"",
+              "value": [
+                {
+                  "value": "\"loading\""
+                },
+                {
+                  "value": "\"empty\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusMessageProps",
+              "fileName": "src/components/StatusMessage/StatusMessage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusMessageProps",
+                "fileName": "src/components/StatusMessage/StatusMessage.tsx"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusMessageProps",
+              "fileName": "src/components/StatusMessage/StatusMessage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusMessageProps",
+                "fileName": "src/components/StatusMessage/StatusMessage.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "type": {
+          "name": "type",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"loading\" | \"empty\"",
+            "name": "enum",
+            "value": [
+              "loading",
+              "empty"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"loading\" | \"empty\""
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

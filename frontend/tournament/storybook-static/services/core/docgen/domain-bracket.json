@@ -1,0 +1,91 @@
+{
+  "components": {
+    "domain-bracket": {
+      "id": "domain-bracket",
+      "path": "./src/components/Bracket/Bracket.stories.tsx",
+      "name": "Bracket",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Bracket",
+        "exportName": "Bracket",
+        "filePath": "src/components/Bracket/Bracket.tsx",
+        "props": {
+          "rounds": {
+            "name": "rounds",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BracketProps",
+              "fileName": "src/components/Bracket/Bracket.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BracketProps",
+                "fileName": "src/components/Bracket/Bracket.tsx"
+              }
+            ]
+          },
+          "matches": {
+            "name": "matches",
+            "required": true,
+            "type": {
+              "name": "MatchDto[]",
+              "element": {
+                "name": "MatchDto"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BracketProps",
+              "fileName": "src/components/Bracket/Bracket.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BracketProps",
+                "fileName": "src/components/Bracket/Bracket.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "rounds": {
+          "name": "rounds",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "matches": {
+          "name": "matches",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "MatchDto[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MatchDto"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "MatchDto[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

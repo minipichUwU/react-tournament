@@ -1,0 +1,84 @@
+{
+  "components": {
+    "ui-statcard": {
+      "id": "ui-statcard",
+      "path": "./src/components/StatCard/StatCard.stories.tsx",
+      "name": "StatCard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatCard",
+        "exportName": "StatCard",
+        "filePath": "src/components/StatCard/StatCard.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string | number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/StatCard/StatCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | number"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
