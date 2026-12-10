@@ -12,7 +12,7 @@ export interface MockUser {
 }
 
 export const users: MockUser[] = [
-  { id: 'u-admin', email: 'admin@example.com', password: 'admin123', displayName: 'Admin Démo', role: 'ADMIN', enabled: true },
+  { id: 'u-admin', email: 'admin@example.com', password: 'change-me', displayName: 'Admin Démo', role: 'ADMIN', enabled: true },
   { id: 'u-alice', email: 'alice@example.com', password: 'alice123', displayName: 'Alice Martin', role: 'USER', enabled: true, note: 'organise la Coupe d\'automne, a un score à confirmer' },
   { id: 'u-bob', email: 'bob@example.com', password: 'bob123', displayName: 'Bob Durand', role: 'USER', enabled: true, note: 'a saisi un score en attente' },
   { id: 'u-chloe', email: 'chloe@example.com', password: 'chloe123', displayName: 'Chloé Bernard', role: 'USER', enabled: true },
