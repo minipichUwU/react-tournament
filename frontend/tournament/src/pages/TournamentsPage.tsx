@@ -26,22 +26,33 @@ const inOneWeek = () => {
 export default function TournamentsPage() {
   const navigate = useNavigate()
   const [list, setList] = useState<TournamentSummary[] | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [creating, setCreating] = useState(false)
   const [status, setStatus] = useState<TournamentStatus | ''>('')
   const [form, setForm] = useState<TournamentRequest>({ name: '', format: 'SINGLE_ELIMINATION', mode: 'SINGLES', registrationDeadline: inOneWeek() })
   const [error, setError] = useState<ApiError | null>(null)
 
   useEffect(() => {
-    mockApi.listTournaments(status || undefined).then(setList).catch((e: ApiError) => setError(e))
+    setLoading(true)
+    setError(null)
+    mockApi
+      .listTournaments(status || undefined)
+      .then(setList)
+      .catch((e: ApiError) => setError(e))
+      .finally(() => setLoading(false))
   }, [status])
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault()
+    setCreating(true)
     setError(null)
     try {
       const t = await mockApi.createTournament(form)
       navigate(`/tournaments/${t.id}`)
     } catch (e) {
       setError(e as ApiError)
+    } finally {
+      setCreating(false)
     }
   }
 
@@ -60,7 +71,7 @@ export default function TournamentsPage() {
       {error && <Alert>{error.fields ? Object.values(error.fields).join(' · ') : error.message}</Alert>}
       <Grid columns={2}>
         <Stack>
-          {!list ? <StatusMessage type="loading" message="Chargement…" /> : list.length === 0 ? <StatusMessage type="empty" message="Aucun tournoi." /> : list.map((t) => (
+          {loading || !list ? <StatusMessage type="loading" message="Chargement…" /> : list.length === 0 ? <StatusMessage type="empty" message="Aucun tournoi." /> : list.map((t) => (
             <Card key={t.id} to={`/tournaments/${t.id}`}>
               <Stack gap="small">
                 <Row justify="between">
@@ -80,7 +91,7 @@ export default function TournamentsPage() {
             <Field label="Format"><select value={form.format} onChange={(e) => setForm({ ...form, format: e.target.value as Format })}>{(Object.keys(FORMATS) as Format[]).map((f) => <option key={f} value={f}>{FORMATS[f]}</option>)}</select></Field>
             <Field label="Mode"><select value={form.mode} onChange={(e) => setForm({ ...form, mode: e.target.value as Mode })}>{(Object.keys(MODES) as Mode[]).map((m) => <option key={m} value={m}>{MODES[m]}</option>)}</select></Field>
             <Field label="Fin des inscriptions"><input type="datetime-local" value={form.registrationDeadline} onChange={(e) => setForm({ ...form, registrationDeadline: e.target.value })} required /></Field>
-            <Button variant="primary">Créer</Button>
+            <Button variant="primary" type="submit" disabled={creating}>{creating ? 'Création…' : 'Créer'}</Button>
           </Stack>
         </Card>
       </Grid>

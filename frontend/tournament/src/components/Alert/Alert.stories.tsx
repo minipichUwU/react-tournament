@@ -15,3 +15,10 @@ export const Error: Story = {
     children: 'Identifiants invalides ou serveur indisponible.',
   },
 }
+
+export const Success: Story = {
+  args: {
+    variant: 'success',
+    children: 'Action effectuée avec succès.',
+  },
+}

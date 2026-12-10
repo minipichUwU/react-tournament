@@ -9,6 +9,7 @@ import { Text } from '../components/Text/Text'
 export default function MyMatchesPage() {
   const [list, setList] = useState<MatchDto[] | null>(null)
   const [scores, setScores] = useState<Record<string, [string, string]>>({})
+  const [feedback, setFeedback] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [reload, setReload] = useState(0)
 
@@ -16,10 +17,12 @@ export default function MyMatchesPage() {
     mockApi.myMatches().then(setList).catch((e: ApiError) => setError(e.message))
   }, [reload])
 
-  async function run(action: () => Promise<unknown>) {
+  async function run(action: () => Promise<unknown>, successMessage: string) {
     setError(null)
+    setFeedback(null)
     try {
       await action()
+      setFeedback(successMessage)
       setReload((n) => n + 1)
     } catch (e) {
       const err = e as ApiError
@@ -40,6 +43,7 @@ export default function MyMatchesPage() {
       <h1>Mes matchs</h1>
       <Text as="p" muted>Saisissez le score (10 points gagnants) ; un joueur adverse le confirme ou le conteste.</Text>
       {error && <Alert>{error}</Alert>}
+      {feedback && <Alert variant="success">{feedback}</Alert>}
       {!list ? <StatusMessage type="loading" message="Chargement…" /> : list.length === 0 ? <StatusMessage type="empty" message="Aucun match." /> : (
         <Stack>
           {list.map((m) => (
@@ -49,9 +53,9 @@ export default function MyMatchesPage() {
               scoreA={value(m.id, 0)}
               scoreB={value(m.id, 1)}
               onScoreChange={(side, v) => set(m.id, side, v)}
-              onReport={() => run(() => mockApi.reportScore(m.id, Number(value(m.id, 0)), Number(value(m.id, 1))))}
-              onConfirm={() => run(() => mockApi.confirm(m.id))}
-              onDispute={() => run(() => mockApi.dispute(m.id))}
+              onReport={() => run(() => mockApi.reportScore(m.id, Number(value(m.id, 0)), Number(value(m.id, 1))), 'Score enregistré.')}
+              onConfirm={() => run(() => mockApi.confirm(m.id), 'Score confirmé.')}
+              onDispute={() => run(() => mockApi.dispute(m.id), 'Score contesté.')}
             />
           ))}
         </Stack>

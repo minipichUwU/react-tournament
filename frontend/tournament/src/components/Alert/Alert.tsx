@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import './Alert.scss'
 
 export interface AlertProps {
-  variant?: 'error'
+  variant?: 'error' | 'success'
   children: ReactNode
   className?: string
 }

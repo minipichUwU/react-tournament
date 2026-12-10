@@ -21,6 +21,8 @@ export default function TournamentPage() {
   const [t, setT] = useState<TournamentDto | null>(null)
   const [players, setPlayers] = useState<UserSummary[]>([])
   const [partner, setPartner] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [feedback, setFeedback] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -28,13 +30,18 @@ export default function TournamentPage() {
     mockApi.players().then(setPlayers).catch(() => setPlayers([]))
   }, [id])
 
-  async function run(action: () => Promise<TournamentDto>) {
+  async function run(action: () => Promise<TournamentDto>, successMessage: string) {
+    setBusy(true)
     setError(null)
+    setFeedback(null)
     try {
       setT(await action())
+      setFeedback(successMessage)
     } catch (e) {
       const err = e as ApiError
       setError(err.fields ? Object.values(err.fields).join(' · ') : err.message)
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -50,6 +57,7 @@ export default function TournamentPage() {
         actions={t.champion && <Badge variant="accent">🏆 {t.champion.name}</Badge>}
       />
       {error && <Alert>{error}</Alert>}
+      {feedback && <Alert variant="success">{feedback}</Alert>}
 
       {t.status === 'REGISTRATION' && (
         <Card>
@@ -59,19 +67,19 @@ export default function TournamentPage() {
               {t.entries.map((e) => <li key={e.id}><Badge>{e.name} · {e.elo}</Badge></li>)}
             </Row>
             {t.registered ? (
-              <Button variant="ghost" onClick={() => run(() => mockApi.unregister(t.id))}>Me désinscrire</Button>
+              <Button variant="ghost" disabled={busy} onClick={() => run(() => mockApi.unregister(t.id), 'Désinscription enregistrée.')}>Me désinscrire</Button>
             ) : (
               <Row>
                 {t.mode === 'DOUBLES' && (
-                  <select value={partner} onChange={(e) => setPartner(e.target.value)} aria-label="Coéquipier">
+                  <select value={partner} onChange={(e) => setPartner(e.target.value)} aria-label="Coéquipier" disabled={busy}>
                     <option value="">— coéquipier —</option>
                     {players.filter((p) => !registered.has(p.id)).map((p) => <option key={p.id} value={p.id}>{p.displayName}</option>)}
                   </select>
                 )}
-                <Button variant="primary" onClick={() => run(() => mockApi.register(t.id, partner || undefined))}>M'inscrire</Button>
+                <Button variant="primary" disabled={busy} onClick={() => run(() => mockApi.register(t.id, partner || undefined), 'Inscription enregistrée.')}>M'inscrire</Button>
               </Row>
             )}
-            {t.organizer && <Button onClick={() => run(() => mockApi.start(t.id))}>Clore les inscriptions et générer le tableau</Button>}
+            {t.organizer && <Button disabled={busy} onClick={() => run(() => mockApi.start(t.id), 'Tournoi démarré.')}>Clore les inscriptions et générer le tableau</Button>}
           </Stack>
         </Card>
       )}
