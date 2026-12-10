@@ -138,8 +138,41 @@ export interface PlayerDto {
 // ---------- client HTTP ----------
 
 let accessToken: string | null = null
+let refreshToken: string | null = null
+let refreshPromise: Promise<boolean> | null = null
+let onUnauthorized: (() => void) | null = null
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+function setOnUnauthorized(cb: (() => void) | null): void {
+  onUnauthorized = cb
+}
+
+async function tryRefresh(): Promise<boolean> {
+  if (!refreshToken) return false
+  if (refreshPromise) return refreshPromise
+
+  refreshPromise = (async () => {
+    try {
+      const res = await fetch(`${BASE_URL}/api/auth/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshToken }),
+      })
+      if (!res.ok) return false
+      const data = (await res.json()) as TokenResponse
+      accessToken = data.accessToken
+      refreshToken = data.refreshToken
+      return true
+    } catch {
+      return false
+    } finally {
+      refreshPromise = null
+    }
+  })()
+
+  return refreshPromise
+}
+
+async function request<T>(path: string, init: RequestInit = {}, retry = true): Promise<T> {
   const headers = new Headers(init.headers)
   if (init.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
@@ -149,6 +182,16 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 
   const response = await fetch(`${BASE_URL}${path}`, { ...init, headers })
+
+  if (response.status === 401 && retry && !path.startsWith('/api/auth/')) {
+    const refreshed = await tryRefresh()
+    if (refreshed) {
+      return request<T>(path, init, false)
+    }
+    accessToken = null
+    refreshToken = null
+    onUnauthorized?.()
+  }
 
   if (!response.ok) {
     let error: ApiError
@@ -182,6 +225,7 @@ async function login(email: string, password: string): Promise<TokenResponse> {
     body: JSON.stringify({ email, password }),
   })
   accessToken = res.accessToken
+  refreshToken = res.refreshToken
   return res
 }
 
@@ -190,7 +234,16 @@ function me(): Promise<UserDto> {
 }
 
 function logout(): void {
+  const token = refreshToken
   accessToken = null
+  refreshToken = null
+  if (token) {
+    void fetch(`${BASE_URL}/api/auth/logout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refreshToken: token }),
+    }).catch(() => undefined)
+  }
 }
 
 function demoAccounts(): DemoAccount[] {
@@ -284,6 +337,7 @@ export const mockApi = {
   login,
   me,
   logout,
+  setOnUnauthorized,
   demoAccounts,
   listTournaments,
   createTournament,

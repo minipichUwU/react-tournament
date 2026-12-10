@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router'
 import { mockApi, type UserDto } from './mocks/api'
 import LoginPage from './pages/LoginPage'
@@ -64,6 +64,11 @@ function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
   const [user, setUser] = useState<UserDto | null>(null)
+
+  useEffect(() => {
+    mockApi.setOnUnauthorized(() => setUser(null))
+    return () => mockApi.setOnUnauthorized(null)
+  }, [])
   const value: AuthContextValue = {
     user,
     login: setUser,
