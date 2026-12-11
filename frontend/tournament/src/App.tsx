@@ -7,6 +7,7 @@ import PlayerPage from './pages/PlayerPage'
 import RankingPage from './pages/RankingPage'
 import TournamentPage from './pages/TournamentPage'
 import TournamentsPage from './pages/TournamentsPage'
+import UsersPage from './pages/UsersPage'
 
 // Utilisateur connecté : gardé en mémoire (état React), jamais dans localStorage.
 interface AuthContextValue {
@@ -50,6 +51,7 @@ function Layout({ children }: { children: ReactNode }) {
           <NavLink to="/" end>Tournois</NavLink>
           <NavLink to="/matches">Mes matchs</NavLink>
           <NavLink to="/ranking">Classement</NavLink>
+          {user.role === 'ADMIN' && <NavLink to="/users">Utilisateurs</NavLink>}
         </nav>
         <div className="app-header__user">
           <span className="app-header__name">{user.displayName}</span>
@@ -88,6 +90,7 @@ export default function App() {
             <Route path="/matches" element={<RequireAuth><MyMatchesPage /></RequireAuth>} />
             <Route path="/ranking" element={<RequireAuth><RankingPage /></RequireAuth>} />
             <Route path="/players/:id" element={<RequireAuth><PlayerPage /></RequireAuth>} />
+            <Route path="/users" element={<RequireAuth admin><UsersPage /></RequireAuth>} />
             <Route path="*" element={<Navigate to={user ? '/' : '/login'} replace />} />
           </Routes>
         </Layout>

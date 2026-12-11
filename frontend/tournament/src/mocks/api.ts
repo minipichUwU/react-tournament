@@ -28,6 +28,27 @@ export interface TokenResponse {
   user: UserDto
 }
 
+export interface Page<T> {
+  content: T[]
+  page: number
+  size: number
+  totalElements: number
+  totalPages: number
+}
+
+export interface CreateUserRequest {
+  email: string
+  password: string
+  displayName: string
+  role: Role
+}
+
+export interface UpdateUserRequest {
+  displayName: string
+  role: Role
+  enabled: boolean
+}
+
 export interface ApiError {
   timestamp: string
   status: number
@@ -333,6 +354,32 @@ function players(): Promise<UserSummary[]> {
   return request<UserSummary[]>('/api/tournaments/players')
 }
 
+// ---------- utilisateurs (ADMIN) ----------
+
+function listUsers(): Promise<Page<UserDto>> {
+  return request<Page<UserDto>>('/api/users?size=100')
+}
+
+function createUser(body: CreateUserRequest): Promise<UserDto> {
+  return request<UserDto>('/api/users', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
+}
+
+function updateUser(id: string, body: UpdateUserRequest): Promise<UserDto> {
+  return request<UserDto>(`/api/users/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    body: JSON.stringify(body),
+  })
+}
+
+function deleteUser(id: string): Promise<void> {
+  return request<void>(`/api/users/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  })
+}
+
 export const mockApi = {
   login,
   me,
@@ -352,4 +399,8 @@ export const mockApi = {
   ranking,
   player,
   players,
+  listUsers,
+  createUser,
+  updateUser,
+  deleteUser,
 }
