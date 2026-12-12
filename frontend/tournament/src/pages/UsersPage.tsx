@@ -58,6 +58,7 @@ export default function UsersPage() {
     setFeedback(null)
     try {
       await mockApi.updateUser(editing.id, {
+        email: editing.email,
         displayName: editing.displayName,
         role: editing.role,
         enabled: editing.enabled,
@@ -127,6 +128,14 @@ export default function UsersPage() {
           <Card>
             <Stack as="form" onSubmit={onUpdate}>
               <h2>Modifier {editing.email}</h2>
+              <Field label="Email">
+                <input
+                  type="email"
+                  value={editing.email}
+                  onChange={(e) => setEditing({ ...editing, email: e.target.value })}
+                  required
+                />
+              </Field>
               <Field label="Nom affiché">
                 <input
                   value={editing.displayName}

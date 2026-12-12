@@ -44,6 +44,7 @@ export interface CreateUserRequest {
 }
 
 export interface UpdateUserRequest {
+  email: string
   displayName: string
   role: Role
   enabled: boolean
@@ -301,14 +302,14 @@ function getTournament(id: string): Promise<TournamentDto> {
 }
 
 function register(id: string, partnerId?: string): Promise<TournamentDto> {
-  return request<TournamentDto>(`/api/tournaments/${encodeURIComponent(id)}/register`, {
+  return request<TournamentDto>(`/api/tournaments/${encodeURIComponent(id)}/registrations`, {
     method: 'POST',
     body: JSON.stringify(partnerId ? { partnerId } : {}),
   })
 }
 
 function unregister(id: string): Promise<TournamentDto> {
-  return request<TournamentDto>(`/api/tournaments/${encodeURIComponent(id)}/register`, {
+  return request<TournamentDto>(`/api/tournaments/${encodeURIComponent(id)}/registrations/me`, {
     method: 'DELETE',
   })
 }
@@ -321,7 +322,7 @@ function start(id: string): Promise<TournamentDto> {
 
 function reportScore(matchId: string, scoreA: number, scoreB: number): Promise<MatchDto> {
   return request<MatchDto>(`/api/tournaments/matches/${encodeURIComponent(matchId)}/score`, {
-    method: 'POST',
+    method: 'PUT',
     body: JSON.stringify({ scoreA, scoreB }),
   })
 }

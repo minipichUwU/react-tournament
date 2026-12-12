@@ -83,3 +83,26 @@ src/
 ├── mocks/data.ts     # données de démonstration
 └── styles/main.scss  # feuille de style unique
 ```
+
+## Architecture & Démarche de refactoring
+
+1. **Composants UI autoporteurs & Storybook (`src/components/`)**
+   - Extraction des éléments d'interface depuis `src/pages/` vers des composants réutilisables et typés (`Alert`, `BackLink`, `Badge`, `Bracket`, `Button`, `Card`, `Field`, `Grid`, `LoginLayout`, `MatchCard`, `NarrowPage`, `PageHeader`, `Row`, `Stack`, `StatCard`, `StatusMessage`, `Table`, `Text`).
+   - Chaque composant regroupe son implémentation (`.tsx`), sa feuille de style (`.scss`) et ses stories Storybook (`.stories.tsx`) couvrant ses variantes et états.
+   - Suppression de toute responsabilité CSS (`className`) dans `src/pages/` tout en conservant le rendu visuel d'origine.
+   - Commandes : `npm run storybook` (port 6006) et `npm run build-storybook`.
+
+2. **Intégration Backend & UX/UI (`src/mocks/api.ts`)**
+   - Remplacement des bouchons par des appels HTTP `fetch` vers le backend Spring Boot (`http://localhost:8080`, configurable via `VITE_API_URL`).
+   - Gestion des états de chargement, des erreurs (`ApiError`) et des messages de confirmation (`Alert` `success` / `error`).
+
+3. **Authentification, Expiration & Refresh Token**
+   - Conservation des jetons `accessToken` et `refreshToken` en mémoire (jamais dans `localStorage`).
+   - Interception des réponses `401` sur les routes protégées, rafraîchissement automatique via `POST /api/auth/refresh` (avec mutualisation des appels concurrents) et ré-exécution de la requête ; déconnexion propre via `POST /api/auth/logout` en cas d'échec.
+
+4. **Gestion des utilisateurs (CRUD)**
+   - Ajout de `src/pages/UsersPage.tsx` (`/users`, protégée par rôle `ADMIN`) permettant de lister, créer, modifier et supprimer des utilisateurs via `/api/users`.
+
+5. **Tests E2E Playwright (`e2e/tournament.spec.ts`)**
+   - Configuration dans `playwright.config.ts` et test du parcours complet (connexion administrateur → création d'un tournoi → redirection).
+   - Commande : `npm run test:e2e` (nécessite le backend démarré sur `http://localhost:8080`).
