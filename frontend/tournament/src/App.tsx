@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { AppLayout, type NavItem } from './components/AppLayout/AppLayout'
 import { mockApi, type UserDto } from './mocks/api'
 import LoginPage from './pages/LoginPage'
 import MyMatchesPage from './pages/MyMatchesPage'
@@ -43,24 +44,23 @@ function RequireAuth({ children, admin = false }: { children: ReactNode; admin?:
 function Layout({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth()
   if (!user) return <>{children}</>
+  const isAdmin = user.role === 'ADMIN'
+  const navItems: NavItem[] = [
+    { to: '/', label: 'Tournois', end: true },
+    { to: '/matches', label: 'Mes matchs' },
+    { to: '/ranking', label: 'Classement' },
+    ...(isAdmin ? [{ to: '/users', label: 'Utilisateurs' }] : []),
+  ]
   return (
-    <div className="app">
-      <header className="app-header">
-        <div className="app-header__brand">Tournoi de baby-foot</div>
-        <nav className="app-header__nav">
-          <NavLink to="/" end>Tournois</NavLink>
-          <NavLink to="/matches">Mes matchs</NavLink>
-          <NavLink to="/ranking">Classement</NavLink>
-          {user.role === 'ADMIN' && <NavLink to="/users">Utilisateurs</NavLink>}
-        </nav>
-        <div className="app-header__user">
-          <span className="app-header__name">{user.displayName}</span>
-          {user.role === 'ADMIN' && <span className="badge badge--accent">admin</span>}
-          <button className="btn btn--ghost btn--small" onClick={logout}>Déconnexion</button>
-        </div>
-      </header>
-      <main className="app-main">{children}</main>
-    </div>
+    <AppLayout
+      brand="Tournoi de baby-foot"
+      navItems={navItems}
+      userName={user.displayName}
+      isAdmin={isAdmin}
+      onLogout={logout}
+    >
+      {children}
+    </AppLayout>
   )
 }
 
