@@ -1,9 +1,11 @@
+@use '../../styles/tokens' as *;
+
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: $space-4;
 
   &--small {
-    gap: 0.5rem;
+    gap: $space-2;
   }
 }

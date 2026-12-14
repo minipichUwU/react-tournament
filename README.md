@@ -1,5 +1,10 @@
 # Plateforme API + mini-applications — EPITA MTI
 
+> **Projet réalisé :** `frontend/tournament` (30 — Tournoi de baby-foot).  
+> Voir [`frontend/tournament/README.md`](frontend/tournament/README.md) pour la démarche de refactoring, l'architecture des composants UI, Storybook, l'authentification (refresh token), la gestion des utilisateurs (CRUD) et les tests E2E Playwright.
+
+---
+
 Une API Spring Boot unique (authentification, utilisateurs, API des 56 mini-applications) et une application React par mini-application. Les fronts sont **bouchonnés** : ils n'appellent jamais le backend et fonctionnent seuls.
 
 La spécification qui fait foi est dans [`../CLAUDE.md`](../CLAUDE.md) (§5 pour les API de chaque projet).

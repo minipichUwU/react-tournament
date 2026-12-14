@@ -1,12 +1,27 @@
+@use '../../styles/tokens' as *;
+
 .match-card {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: $space-2;
+
+  &--todo {
+    border-color: $accent;
+  }
 
   &__line {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: $space-3;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+
+    > :last-child {
+      text-align: right;
+    }
   }
+}
+
+.score-input {
+  width: 64px;
+  text-align: center;
 }

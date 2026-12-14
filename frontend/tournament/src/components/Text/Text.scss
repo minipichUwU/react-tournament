@@ -1,5 +1,7 @@
+@use '../../styles/tokens' as *;
+
 .muted {
-  color: #5d667a;
+  color: $text-muted;
 }
 
 .small {
@@ -10,6 +12,20 @@
   font-weight: 600;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
+.danger-text {
+  color: $danger;
+}
+
+.success-text {
+  color: $success;
+}
+
 .num {
+  text-align: right;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }

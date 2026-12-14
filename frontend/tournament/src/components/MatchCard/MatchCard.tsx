@@ -1,5 +1,8 @@
 import type { MatchDto } from '../../mocks/api'
 import { Button } from '../Button/Button'
+import '../Card/Card.scss'
+import '../Row/Row.scss'
+import '../Text/Text.scss'
 import './MatchCard.scss'
 
 export interface MatchCardProps {

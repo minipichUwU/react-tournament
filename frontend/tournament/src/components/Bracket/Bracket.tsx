@@ -1,4 +1,5 @@
 import type { MatchDto } from '../../mocks/api'
+import '../Text/Text.scss'
 import './Bracket.scss'
 
 export interface BracketProps {

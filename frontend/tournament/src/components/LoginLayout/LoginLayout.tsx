@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import '../Card/Card.scss'
+import '../Text/Text.scss'
 import './LoginLayout.scss'
 
 export interface LoginLayoutProps {

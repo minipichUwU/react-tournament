@@ -1,3 +1,4 @@
+import '../Card/Card.scss'
 import './StatCard.scss'
 
 export interface StatCardProps {

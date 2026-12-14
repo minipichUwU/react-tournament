@@ -1,43 +1,55 @@
-// Self-contained Button styles (matches global .btn tokens)
+@use '../../styles/tokens' as *;
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  font: inherit;
-  font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  border: 1px solid #e3e6ee;
-  background: #ffffff;
-  color: #172033;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  border: 1px solid $border;
+  border-radius: $radius-small;
+  background: $surface;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  font-weight: 500;
+  text-decoration: none;
+  color: $text;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    border-color: $accent;
+  }
 
   &:disabled {
-    opacity: 0.6;
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
   &--primary {
-    background: #16a34a;
-    border-color: #16a34a;
+    background: $accent;
+    border-color: $accent;
     color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background: $accent-dark;
+      border-color: $accent-dark;
+    }
+  }
+
+  &--danger {
+    color: $danger;
+
+    &:hover:not(:disabled) {
+      border-color: $danger;
+      background: $danger-soft;
+    }
   }
 
   &--ghost {
     background: transparent;
-    border-color: transparent;
-  }
-
-  &--danger {
-    background: #b91c1c;
-    border-color: #b91c1c;
-    color: #ffffff;
   }
 
   &--small {
-    padding: 0.25rem 0.6rem;
+    padding: $space-1 $space-3;
     font-size: 0.85rem;
   }
 }

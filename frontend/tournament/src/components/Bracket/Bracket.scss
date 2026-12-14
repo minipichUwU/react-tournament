@@ -1,13 +1,62 @@
+@use '../../styles/tokens' as *;
+
 .bracket {
   display: flex;
-  gap: 1.5rem;
+  gap: $space-5;
   overflow-x: auto;
-  padding-bottom: 0.5rem;
+  padding-bottom: $space-3;
 
   &__round {
-    min-width: 220px;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    justify-content: space-around;
+    gap: $space-3;
+    min-width: 220px;
+
+    h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      color: $text-muted;
+      text-align: center;
+    }
   }
+
+  &__match {
+    border: 1px solid $border;
+    border-radius: $radius-small;
+    background: $surface;
+    overflow: hidden;
+
+    &--reported {
+      border-color: $warning;
+    }
+
+    &--waiting {
+      opacity: 0.6;
+    }
+  }
+
+  &__side {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-2;
+    padding: $space-1 $space-2;
+
+    & + & {
+      border-top: 1px solid $border;
+    }
+
+    &--won {
+      font-weight: 700;
+      background: $success-soft;
+    }
+  }
+}
+
+.seed {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-right: $space-1;
+  font-size: 0.75rem;
+  color: $text-muted;
 }

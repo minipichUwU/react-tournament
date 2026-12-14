@@ -1,12 +1,36 @@
+@use '../../styles/tokens' as *;
+
 .login {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: $space-5;
+  background: linear-gradient(160deg, $accent-soft, $bg 60%);
 
   &__card {
     width: 100%;
-    max-width: 520px;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__title {
+    color: $accent;
+  }
+
+  &__demo {
+    border-top: 1px solid $border;
+    padding-top: $space-4;
+
+    h2 {
+      font-size: 0.95rem;
+      margin-bottom: $space-2;
+    }
+
+    .table {
+      margin-bottom: $space-2;
+    }
   }
 }
