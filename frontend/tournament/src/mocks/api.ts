@@ -159,6 +159,8 @@ export interface PlayerDto {
 
 // ---------- client HTTP ----------
 
+const REQUEST_TIMEOUT_MS = 65_000
+
 let accessToken: string | null = null
 let refreshToken: string | null = null
 let refreshPromise: Promise<boolean> | null = null
@@ -168,17 +170,57 @@ function setOnUnauthorized(cb: (() => void) | null): void {
   onUnauthorized = cb
 }
 
+async function fetchWithTimeout(url: string, init: RequestInit, path: string): Promise<Response> {
+  const controller = new AbortController()
+  let timedOut = false
+  const timeoutId = setTimeout(() => {
+    timedOut = true
+    controller.abort()
+  }, REQUEST_TIMEOUT_MS)
+
+  const onExternalAbort = () => controller.abort()
+  init.signal?.addEventListener('abort', onExternalAbort, { once: true })
+
+  try {
+    return await fetch(url, { ...init, signal: controller.signal })
+  } catch {
+    const error: ApiError = timedOut
+      ? {
+          timestamp: new Date().toISOString(),
+          status: 0,
+          code: 'TIMEOUT',
+          message: 'Le serveur met trop de temps à répondre. Veuillez réessayer.',
+          path,
+        }
+      : {
+          timestamp: new Date().toISOString(),
+          status: 0,
+          code: 'NETWORK_ERROR',
+          message: 'Impossible de joindre le serveur. Vérifiez votre connexion.',
+          path,
+        }
+    throw error
+  } finally {
+    clearTimeout(timeoutId)
+    init.signal?.removeEventListener('abort', onExternalAbort)
+  }
+}
+
 async function tryRefresh(): Promise<boolean> {
   if (!refreshToken) return false
   if (refreshPromise) return refreshPromise
 
   refreshPromise = (async () => {
     try {
-      const res = await fetch(`${BASE_URL}/api/auth/refresh`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refreshToken }),
-      })
+      const res = await fetchWithTimeout(
+        `${BASE_URL}/api/auth/refresh`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refreshToken }),
+        },
+        '/api/auth/refresh',
+      )
       if (!res.ok) return false
       const data = (await res.json()) as TokenResponse
       accessToken = data.accessToken
@@ -203,7 +245,7 @@ async function request<T>(path: string, init: RequestInit = {}, retry = true): P
     headers.set('Authorization', `Bearer ${accessToken}`)
   }
 
-  const response = await fetch(`${BASE_URL}${path}`, { ...init, headers })
+  const response = await fetchWithTimeout(`${BASE_URL}${path}`, { ...init, headers }, path)
 
   if (response.status === 401 && retry && !path.startsWith('/api/auth/')) {
     const refreshed = await tryRefresh()
