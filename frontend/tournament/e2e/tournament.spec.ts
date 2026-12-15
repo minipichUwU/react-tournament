@@ -20,7 +20,11 @@ test('admin can log in and create a tournament', async ({ page }) => {
       return route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({ token: 'e2e-token', user: adminUser }),
+        body: JSON.stringify({
+          accessToken: 'e2e-token',
+          refreshToken: 'e2e-refresh',
+          user: adminUser,
+        }),
       })
     }
 
@@ -36,19 +40,32 @@ test('admin can log in and create a tournament', async ({ page }) => {
       return route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({ content: tournaments, totalElements: tournaments.length }),
+        body: JSON.stringify(tournaments),
       })
     }
 
     if (path === '/api/tournaments' && method === 'POST') {
-      const body = req.postDataJSON() as { name: string; maxParticipants?: number }
+      const body = req.postDataJSON() as {
+        name: string
+        format: string
+        mode: string
+        registrationDeadline: string
+      }
       const created = {
         id: 'e2e-tournament-1',
         name: body.name,
-        status: 'OPEN',
-        maxParticipants: body.maxParticipants ?? 8,
-        participants: [],
+        format: body.format ?? 'SINGLE_ELIMINATION',
+        mode: body.mode ?? 'SINGLES',
+        status: 'REGISTRATION',
+        registrationDeadline: body.registrationDeadline ?? '2026-12-31T18:00:00Z',
+        organizerId: adminUser.id,
+        organizerName: adminUser.displayName,
+        entries: [],
+        rounds: 0,
         matches: [],
+        registered: false,
+        canStart: false,
+        champion: null,
       }
       tournaments.push(created)
       return route.fulfill({
@@ -63,6 +80,14 @@ test('admin can log in and create a tournament', async ({ page }) => {
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify(tournaments[0]),
+      })
+    }
+
+    if (path === '/api/tournaments/players' && method === 'GET') {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([]),
       })
     }
 
